@@ -3,7 +3,7 @@
 import css from './EditProfilePage.module.css';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { SubmitEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { updateMe } from '@/lib/api/clientApi';
 import { useAuthStore } from '@/lib/store/authStore';
 
@@ -22,7 +22,7 @@ export default function EditProfilePage() {
     }
   }, [user?.username]);
 
-  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setError('');

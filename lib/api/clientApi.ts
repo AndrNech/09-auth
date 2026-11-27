@@ -47,10 +47,7 @@ export async function login(credentials: LoginCredentials): Promise<User> {
 }
 
 export async function fetchNotes(page: number, search: string, tag?: string): Promise<FetchNotesResponse> {
-  const { data } = await API.get<FetchNotesResponse>('', {
-    headers: {
-      'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
+  const { data } = await API.get<FetchNotesResponse>('/notes', {
     params: {
       search: search || undefined,
       page,
@@ -63,7 +60,7 @@ export async function fetchNotes(page: number, search: string, tag?: string): Pr
 }
 
 export async function fetchNoteById(noteId: string): Promise<Note> {
-  const { data } = await API.get<Note>(`/${noteId}`, {
+  const { data } = await API.get<Note>(`/notes/${noteId}`, {
     headers: {
       'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
     },
@@ -73,7 +70,7 @@ export async function fetchNoteById(noteId: string): Promise<Note> {
 }
 
 export async function createNote(payload: CreateNote): Promise<Note> {
-  const response = await API.post<Note>('', payload, {
+  const response = await API.post<Note>('/notes', payload, {
     headers: {
       'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
       'Content-Type': 'application/json'
@@ -82,7 +79,7 @@ export async function createNote(payload: CreateNote): Promise<Note> {
 }
 
 export async function deleteNote(noteId: Note['id']): Promise<Note> {
-  const response = await API.delete<Note>(`/${noteId}`, {
+  const response = await API.delete<Note>(`/notes/${noteId}`, {
     headers: {
       'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
       'Content-Type': 'application/json'

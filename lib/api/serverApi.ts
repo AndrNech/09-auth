@@ -3,34 +3,37 @@ import { cookies } from 'next/headers';
 import { API } from '@/lib/api/api';
 import type { User } from '@/types/user';
 
+export interface FetchNotesParams {
+  page?: number;
+  perPage?: number;
+  search?: string;
+  tag?: string;
+}
+
 interface FetchNotesResponse { 
   notes: Note[];
   totalPages: number;
 }
 
-export async function fetchNotes (page: number, search: string, tag?: string): Promise<FetchNotesResponse> {
-  const {data} = await API.get<FetchNotesResponse>('', {
-    headers: {
-      'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
-    params: {
-      search: search || undefined,
-      page,
-      perPage: 12,
-      tag: tag || undefined
-    }
-  })
+export async function fetchNotes (params?: FetchNotesParams): Promise<FetchNotesResponse> {
+  const cookieStore = await cookies();
+  const cookieHeader = cookieStore.toString();
+
+  const {data} = await API.get<FetchNotesResponse>('/notes', {
+    params,
+    headers: cookieHeader ? { Cookie: cookieHeader } : undefined,
+  });
 
   return data;
 }
 
 export async function fetchNoteById (noteId: string): Promise<Note> {
-  const {data} = await API.get<Note>(`/${noteId}`, {
-    headers: {
-      'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
-  }); 
-  
+  const cookieStore = await cookies();
+  const cookieHeader = cookieStore.toString();
+  const {data} = await API.get<Note>(`/notes/${noteId}`, {
+    headers: cookieHeader ? { Cookie: cookieHeader } : undefined,
+  });
+
   return data;
 }
 
