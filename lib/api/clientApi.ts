@@ -60,31 +60,17 @@ export async function fetchNotes(page: number, search: string, tag?: string): Pr
 }
 
 export async function fetchNoteById(noteId: string): Promise<Note> {
-  const { data } = await API.get<Note>(`/notes/${noteId}`, {
-    headers: {
-      'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-    },
-  });
+  const { data } = await API.get<Note>(`/notes/${noteId}`);
 
   return data;
 }
 
 export async function createNote(payload: CreateNote): Promise<Note> {
-  const response = await API.post<Note>('/notes', payload, {
-    headers: {
-      'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-      'Content-Type': 'application/json'
-    }
-  }); return response.data;
+  const response = await API.post<Note>('/notes', payload); return response.data;
 }
 
 export async function deleteNote(noteId: Note['id']): Promise<Note> {
-  const response = await API.delete<Note>(`/notes/${noteId}`, {
-    headers: {
-      'Authorization': `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-      'Content-Type': 'application/json'
-    }
-  }); return response.data;
+  const response = await API.delete<Note>(`/notes/${noteId}`); return response.data;
 }
 
 export async function logout(): Promise<void> {

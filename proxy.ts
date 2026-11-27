@@ -5,7 +5,6 @@ import { checkSession } from './lib/api/serverApi';
 const privateRoutes = ['/profile', '/notes'];
 const publicRoutes = ['/sign-in', '/sign-up'];
 
-
 function isMatchingRoute(pathname: string, routes: string[]): boolean {
   return routes.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
@@ -115,12 +114,12 @@ export async function proxy(request: NextRequest) {
   }
 
   if (isPublicRoute && isAuthenticated) {
-    return withCookies(NextResponse.redirect(new URL('/profile', request.url)));
+    return withCookies(NextResponse.redirect(new URL('/', request.url)));
   }
 
   return withCookies(NextResponse.next());
 }
 
 export const config = {
-  matcher: ['/profile/:path*', '/notes/filter/:path*', '/sign-in', '/sign-up'],
+  matcher: ['/profile/:path*', '/notes/:path*', '/sign-in', '/sign-up'],
 };
