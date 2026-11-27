@@ -10,6 +10,7 @@ import { useAuthStore } from '@/lib/store/authStore';
 
 export default function AuthNavigation() {
   const router = useRouter();
+  const user = useAuthStore((state) => state.user);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const clearIsAuthenticated = useAuthStore((state) => state.clearIsAuthenticated);
 

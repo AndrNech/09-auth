@@ -100,7 +100,7 @@ export async function checkSession(): Promise<SessionResponse | boolean> {
 }
 
 export async function getMe(): Promise<User> {
-  const { data } = await api.get<User>('/users/me');
+  const { data } = await API.get<User>('/users/me');
   return data;
 }
 
