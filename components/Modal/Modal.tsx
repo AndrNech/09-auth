@@ -42,7 +42,6 @@ export default function Modal({ onClose, children }: ModalProps) {
       onClick={handleBackdropClick}
     >
       <div className={css.modal}>
-        <button className={css.closeBtn} onClick={onClose}>Close</button>
       {children}
       </div>
     </div>
