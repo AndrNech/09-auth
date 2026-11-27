@@ -48,7 +48,11 @@ export default async function NotesPage({ params }: NotesPageProps) {
 
   await queryClient.prefetchQuery({
     queryKey: ['notes', tag],
-    queryFn: () => fetchNotes(1, '', tag),
+    queryFn: () => fetchNotes({
+      page: 1,
+      search: '',
+      tag,
+    }),
   });
 
   return (
