@@ -33,7 +33,7 @@ export default function NoteDetails() {
       <main className={css.main}>
         <div className={css.container}>
           <div className={css.item}>
-            <button className={css.backBtn} onClick={() => router.back}>Back</button>
+            <button className={css.backBtn} onClick={() => router.back()}>Back</button>
             <div className={css.header}><h2>{note.title}</h2></div>
             <p className={css.tag}>{note.tag}</p>
             <p className={css.content}>{note.content}</p>
