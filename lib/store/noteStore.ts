@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { CreateNote } from '@/lib/api';
+import { CreateNote } from '@/lib/api/api';
 import { persist } from 'zustand/middleware';
 
 export type NoteDraftStore = {

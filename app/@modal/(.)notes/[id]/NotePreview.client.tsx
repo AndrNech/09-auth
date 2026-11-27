@@ -5,7 +5,7 @@ import css from './NotePreview.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useRouter } from 'next/navigation';
 
-import { fetchNoteById } from '@/lib/api';
+import { fetchNoteById } from '@/lib/api/clientApi';
 
 export default function NotePreviewClient() {
   const params = useParams();
@@ -36,7 +36,6 @@ export default function NotePreviewClient() {
           <div className={css.container}>
             <div className={css.item}>
               <button className={css.backBtn} onClick={() => router.back()}>Back</button>
-              {/* <Link className={css.backBtn} href="/notes/filter/all">Back</Link> */}
               <div className={css.header}>
                 <h2>{note.title}</h2>
               </div>

@@ -4,7 +4,7 @@ import css from './NoteDetails.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useRouter } from 'next/navigation';
 
-import { fetchNoteById } from '@/lib/api';
+import { fetchNoteById } from '@/lib/api/clientApi';
 
 export default function NoteDetails() {
   const params = useParams();

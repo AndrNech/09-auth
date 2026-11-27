@@ -1,7 +1,7 @@
 'use client';
 
 import css from './NotesPage.module.css';
-import { fetchNotes } from '@/lib/api';
+import { fetchNotes } from '@/lib/api/clientApi';
 import { useState, useEffect } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { Toaster, toast } from 'react-hot-toast';
@@ -11,8 +11,6 @@ import Link from 'next/link';
 import SearchBox from '@/components/SearchBox/SearchBox';
 import Pagination from '@/components/Pagination/Pagination';
 import NoteList from '@/components/NoteList/NoteList';
-// import Modal from "@/components/Modal/Modal";
-// import NoteForm from "@/components/NoteForm/NoteForm";
 import type { Note } from '@/types/note';
 
 interface NotesClientProps {
@@ -22,7 +20,6 @@ interface NotesClientProps {
 export default function NotesClient({ tag = undefined }: NotesClientProps) {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
-  // const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isSuccess } = useQuery({
     queryKey: ['notes', page, search, tag],
@@ -45,10 +42,6 @@ export default function NotesClient({ tag = undefined }: NotesClientProps) {
   function handlePageChange(page: number) {
     setPage(page);
   }
-
-  // function closeModalHandler() {
-  //   setIsModalOpen(false);
-  // }
 
   return (
     <div className={css.app}>
@@ -74,7 +67,7 @@ export default function NotesClient({ tag = undefined }: NotesClientProps) {
 
           <Link
             className={css.button}
-            href={'/notes/action/create'} // onClick={() => setIsModalOpen(true)}
+            href={'/notes/action/create'}
           >
             Create note +
           </Link>
@@ -82,21 +75,6 @@ export default function NotesClient({ tag = undefined }: NotesClientProps) {
       )}
 
       {isSuccess && data.notes.length > 0 && <NoteList notes={data.notes} />}
-
-      {/* {isModalOpen && (
-        <Modal onClose={closeModalHandler}>
-          <NoteForm onClose={closeModalHandler} />
-        </Modal>
-      )} */}
     </div>
   );
 }
-
-/**
-видаліть розмітку модального вікна та компонент NoteForm, який раніше рендерився всередині модалки;
-видаліть стани, обробники подій та іншу логіку, пов’язану з модальним вікном.
-
-
-Кнопка Create note + більше не повинна відкривати модальне вікно.
-Замість цього вона має бути посиланням, яке веде на маршрут /notes/action/create
- */
